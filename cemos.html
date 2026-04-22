@@ -9,367 +9,68 @@
 <meta name="theme-color" content="#0a0e1a">
 <title>CEMOS 2027</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
-  :root {
-    --bg: #0a0e1a;
-    --bg2: #111827;
-    --bg3: #1e293b;
-    --border: #1e3a5f;
-    --blue: #4a9eff;
-    --cyan: #22d3ee;
-    --purple: #a78bfa;
-    --green: #22c55e;
-    --red: #f87171;
-    --text: #e2e8f0;
-    --muted: #64748b;
-    --dim: #475569;
-  }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'SF Mono', 'Courier New', monospace;
-    min-height: 100vh;
-    padding-bottom: 80px;
-  }
-
-  /* HEADER */
-  .header {
-    background: linear-gradient(135deg, #0d1b2a 0%, #1a1040 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 16px 16px 12px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-  }
-
-  .header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 12px;
-  }
-
-  .header-label {
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: var(--blue);
-    text-transform: uppercase;
-    margin-bottom: 3px;
-  }
-
-  .header-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: -0.5px;
-  }
-
-  .stats {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-  }
-
-  .stat { text-align: center; }
-  .stat-num { font-size: 22px; font-weight: 700; line-height: 1; }
-  .stat-label { font-size: 8px; color: var(--muted); letter-spacing: 1.5px; margin-top: 2px; }
-
-  .global-bar {
-    background: var(--bg3);
-    border-radius: 3px;
-    height: 5px;
-    overflow: hidden;
-    margin-bottom: 10px;
-  }
-
-  .global-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--blue), var(--purple));
-    border-radius: 3px;
-    transition: width 0.4s ease;
-  }
-
-  /* TODAY BANNER */
-  .today-banner {
-    background: rgba(74,158,255,0.1);
-    border: 1px solid rgba(74,158,255,0.3);
-    border-radius: 8px;
-    padding: 8px 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .today-tag {
-    font-size: 8px;
-    letter-spacing: 3px;
-    color: var(--blue);
-    flex-shrink: 0;
-  }
-
-  .today-text {
-    font-size: 12px;
-    color: #fff;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .today-btn {
-    background: transparent;
-    border: 1px solid var(--blue);
-    color: var(--blue);
-    border-radius: 6px;
-    padding: 4px 10px;
-    font-size: 10px;
-    cursor: pointer;
-    flex-shrink: 0;
-    font-family: inherit;
-    letter-spacing: 0.5px;
-  }
-
-  .today-btn.done {
-    background: var(--green);
-    border-color: var(--green);
-    color: #fff;
-  }
-
-  /* CONTENT */
-  .content { padding: 16px; }
-
-  /* MAT GRID */
-  .mat-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 20px;
-  }
-
-  .mat-card {
-    background: var(--bg2);
-    border: 1px solid var(--bg3);
-    border-radius: 8px;
-    padding: 10px;
-  }
-
-  .mat-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 5px;
-  }
-
-  .mat-name { font-size: 11px; font-weight: 700; }
-  .mat-frac { font-size: 9px; color: var(--muted); }
-
-  .mat-bar {
-    background: var(--bg3);
-    border-radius: 2px;
-    height: 3px;
-    overflow: hidden;
-    margin-bottom: 3px;
-  }
-
-  .mat-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 0.3s;
-  }
-
-  .mat-pct { font-size: 9px; color: var(--muted); }
-
-  /* PHASE TABS */
-  .phase-tabs {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 14px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 4px;
-  }
-
-  .phase-tabs::-webkit-scrollbar { display: none; }
-
-  .phase-tab {
-    background: var(--bg2);
-    border: 1px solid var(--bg3);
-    color: var(--muted);
-    border-radius: 6px;
-    padding: 7px 12px;
-    font-size: 11px;
-    cursor: pointer;
-    white-space: nowrap;
-    font-family: inherit;
-    transition: all 0.15s;
-    flex-shrink: 0;
-  }
-
-  .phase-tab.active {
-    background: #1e3a5f;
-    border-color: var(--blue);
-    color: var(--blue);
-  }
-
-  /* PHASE PROGRESS */
-  .phase-progress {
-    background: var(--bg2);
-    border: 1px solid var(--bg3);
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-  }
-
-  .phase-progress-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    margin-bottom: 6px;
-    color: var(--muted);
-  }
-
-  .phase-progress-top span:last-child { color: var(--blue); }
-
-  .phase-bar {
-    background: var(--bg3);
-    border-radius: 3px;
-    height: 6px;
-    overflow: hidden;
-  }
-
-  .phase-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--blue), var(--cyan));
-    border-radius: 3px;
-    transition: width 0.3s;
-  }
-
-  /* SCHEDULE LIST */
-  .schedule-list { display: flex; flex-direction: column; gap: 5px; }
-
-  .schedule-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: var(--bg2);
-    border: 1px solid var(--bg3);
-    border-radius: 8px;
-    padding: 10px 12px;
-    cursor: pointer;
-    transition: all 0.15s;
-    -webkit-user-select: none;
-    user-select: none;
-  }
-
-  .schedule-item.today {
-    background: rgba(74,158,255,0.08);
-    border-color: rgba(74,158,255,0.4);
-  }
-
-  .schedule-item.done-item {
-    opacity: 0.45;
-    background: rgba(22,163,74,0.04);
-    border-color: rgba(22,163,74,0.15);
-  }
-
-  .schedule-item.prova {
-    background: rgba(239,68,68,0.08);
-    border-color: rgba(239,68,68,0.3);
-  }
-
-  .checkbox {
-    width: 20px;
-    height: 20px;
-    border-radius: 4px;
-    border: 2px solid var(--bg3);
-    background: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.15s;
-    font-size: 11px;
-    color: #fff;
-  }
-
-  .checkbox.checked {
-    background: var(--green);
-    border-color: var(--green);
-  }
-
-  .item-dia {
-    font-size: 10px;
-    color: var(--dim);
-    letter-spacing: 0.5px;
-    width: 26px;
-    flex-shrink: 0;
-  }
-
-  .item-date {
-    font-size: 11px;
-    color: var(--muted);
-    width: 42px;
-    flex-shrink: 0;
-  }
-
-  .item-date.today-date { color: var(--blue); }
-
-  .item-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .item-info { flex: 1; min-width: 0; }
-
-  .item-mat {
-    font-size: 13px;
-    color: #cbd5e1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .item-mat.perg { color: var(--purple); font-weight: 600; }
-  .item-mat.prova-text { color: var(--red); font-weight: 700; }
-
-  .item-desc {
-    font-size: 10px;
-    color: var(--dim);
-    margin-top: 1px;
-  }
-
-  .badge-perg {
-    font-size: 8px;
-    letter-spacing: 1.5px;
-    color: var(--purple);
-    border: 1px solid rgba(167,139,250,0.3);
-    border-radius: 3px;
-    padding: 2px 5px;
-    flex-shrink: 0;
-  }
-
-  .today-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--blue);
-    flex-shrink: 0;
-    animation: pulse 1.5s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+:root {
+  --bg: #0a0e1a; --bg2: #111827; --bg3: #1e293b; --border: #1e3a5f;
+  --blue: #4a9eff; --cyan: #22d3ee; --purple: #a78bfa; --green: #22c55e;
+  --red: #f87171; --text: #e2e8f0; --muted: #64748b; --dim: #475569;
+}
+body { background: var(--bg); color: var(--text); font-family: 'SF Mono','Courier New',monospace; min-height: 100vh; padding-bottom: 80px; }
+.header { background: linear-gradient(135deg,#0d1b2a 0%,#1a1040 100%); border-bottom: 1px solid var(--border); padding: 16px 16px 12px; position: sticky; top: 0; z-index: 100; }
+.header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.header-label { font-size: 9px; letter-spacing: 3px; color: var(--blue); text-transform: uppercase; margin-bottom: 3px; }
+.header-title { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+.stats { display: flex; gap: 16px; align-items: center; }
+.stat { text-align: center; }
+.stat-num { font-size: 22px; font-weight: 700; line-height: 1; }
+.stat-label { font-size: 8px; color: var(--muted); letter-spacing: 1.5px; margin-top: 2px; }
+.global-bar { background: var(--bg3); border-radius: 3px; height: 5px; overflow: hidden; margin-bottom: 10px; }
+.global-bar-fill { height: 100%; background: linear-gradient(90deg,var(--blue),var(--purple)); border-radius: 3px; transition: width 0.4s ease; }
+.today-banner { background: rgba(74,158,255,0.1); border: 1px solid rgba(74,158,255,0.3); border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; }
+.today-tag { font-size: 8px; letter-spacing: 3px; color: var(--blue); flex-shrink: 0; }
+.today-text { font-size: 12px; color: #fff; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.today-btn { background: transparent; border: 1px solid var(--blue); color: var(--blue); border-radius: 6px; padding: 4px 10px; font-size: 10px; cursor: pointer; flex-shrink: 0; font-family: inherit; }
+.today-btn.done { background: var(--green); border-color: var(--green); color: #fff; }
+.content { padding: 16px; }
+.mat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 20px; }
+.mat-card { background: var(--bg2); border: 1px solid var(--bg3); border-radius: 8px; padding: 10px; }
+.mat-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
+.mat-name { font-size: 11px; font-weight: 700; }
+.mat-frac { font-size: 9px; color: var(--muted); }
+.mat-bar { background: var(--bg3); border-radius: 2px; height: 3px; overflow: hidden; margin-bottom: 3px; }
+.mat-bar-fill { height: 100%; border-radius: 2px; transition: width 0.3s; }
+.mat-pct { font-size: 9px; color: var(--muted); }
+.phase-tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+.phase-tabs::-webkit-scrollbar { display: none; }
+.phase-tab { background: var(--bg2); border: 1px solid var(--bg3); color: var(--muted); border-radius: 6px; padding: 7px 12px; font-size: 11px; cursor: pointer; white-space: nowrap; font-family: inherit; transition: all 0.15s; flex-shrink: 0; }
+.phase-tab.active { background: #1e3a5f; border-color: var(--blue); color: var(--blue); }
+.phase-progress { background: var(--bg2); border: 1px solid var(--bg3); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+.phase-progress-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 6px; color: var(--muted); }
+.phase-progress-top span:last-child { color: var(--blue); }
+.phase-bar { background: var(--bg3); border-radius: 3px; height: 6px; overflow: hidden; }
+.phase-bar-fill { height: 100%; background: linear-gradient(90deg,var(--blue),var(--cyan)); border-radius: 3px; transition: width 0.3s; }
+.schedule-list { display: flex; flex-direction: column; gap: 5px; }
+.schedule-item { display: flex; align-items: center; gap: 10px; background: var(--bg2); border: 1px solid var(--bg3); border-radius: 8px; padding: 10px 12px; cursor: pointer; transition: all 0.15s; -webkit-user-select: none; user-select: none; }
+.schedule-item.today { background: rgba(74,158,255,0.08); border-color: rgba(74,158,255,0.4); }
+.schedule-item.done-item { opacity: 0.45; background: rgba(22,163,74,0.04); border-color: rgba(22,163,74,0.15); }
+.schedule-item.prova-item { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.3); }
+.checkbox { width: 20px; height: 20px; border-radius: 4px; border: 2px solid var(--bg3); background: transparent; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.15s; font-size: 11px; color: #fff; }
+.checkbox.checked { background: var(--green); border-color: var(--green); }
+.item-dia { font-size: 10px; color: var(--dim); width: 26px; flex-shrink: 0; }
+.item-date { font-size: 11px; color: var(--muted); width: 42px; flex-shrink: 0; }
+.item-date.today-date { color: var(--blue); }
+.item-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.item-info { flex: 1; min-width: 0; }
+.item-mat { font-size: 13px; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-mat.perg { color: var(--purple); font-weight: 600; }
+.item-mat.prova-text { color: var(--red); font-weight: 700; }
+.item-desc { font-size: 10px; color: var(--dim); margin-top: 1px; }
+.badge-perg { font-size: 8px; letter-spacing: 1.5px; color: var(--purple); border: 1px solid rgba(167,139,250,0.3); border-radius: 3px; padding: 2px 5px; flex-shrink: 0; }
+.today-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
 </style>
 </head>
 <body>
-
 <div class="header">
   <div class="header-top">
     <div>
@@ -387,418 +88,157 @@
       </div>
     </div>
   </div>
-  <div class="global-bar">
-    <div class="global-bar-fill" id="global-bar" style="width:0%"></div>
-  </div>
+  <div class="global-bar"><div class="global-bar-fill" id="global-bar" style="width:0%"></div></div>
   <div class="today-banner" id="today-banner" style="display:none">
     <span class="today-tag">HOJE</span>
     <span class="today-text" id="today-text"></span>
     <button class="today-btn" id="today-btn" onclick="toggleToday()"></button>
   </div>
 </div>
-
 <div class="content">
   <div class="mat-grid" id="mat-grid"></div>
-
   <div class="phase-tabs" id="phase-tabs"></div>
-
   <div class="phase-progress">
-    <div class="phase-progress-top">
-      <span id="phase-name">—</span>
-      <span id="phase-stat">—</span>
-    </div>
-    <div class="phase-bar">
-      <div class="phase-bar-fill" id="phase-bar" style="width:0%"></div>
-    </div>
+    <div class="phase-progress-top"><span id="phase-name">—</span><span id="phase-stat">—</span></div>
+    <div class="phase-bar"><div class="phase-bar-fill" id="phase-bar" style="width:0%"></div></div>
   </div>
-
   <div class="schedule-list" id="schedule-list"></div>
 </div>
-
 <script>
 const MAT_COLORS = {
-  PPC: "#e63946", OPN: "#2196f3", HI: "#ff9800", EST: "#9c27b0",
-  GEO: "#4caf50", RI: "#00bcd4", POL: "#f44336", ECO: "#8bc34a",
-  DIR: "#ff5722", ING: "#607d8b", "Revisão Geral / Perguntórios": "#455a64"
+  PPC:"#e63946",OPN:"#2196f3",HI:"#ff9800",EST:"#9c27b0",
+  GEO:"#4caf50",RI:"#00bcd4",POL:"#f44336",ECO:"#8bc34a",
+  DIR:"#ff5722",ING:"#607d8b"
 };
-
 const PHASES = [
-  { key: "3a_passada", label: "3ª Passada" },
-  { key: "cinquentena", label: "Cinquentena" },
-  { key: "revisao", label: "Revisão Jul" },
-  { key: "provas", label: "Provas" },
+  {key:"3a_passada",label:"3ª Passada"},
+  {key:"cinquentena",label:"Cinquentena"},
+  {key:"provas",label:"Provas"},
 ];
+const SCHEDULE = [{"id":1,"phase":"3a_passada","date":"2026-04-22","dia":"Qua","mat":"HI","desc":"Pergunt\u00f3rio HI"},{"id":2,"phase":"3a_passada","date":"2026-04-23","dia":"Qui","mat":"EST","desc":"p. 1\u201317"},{"id":3,"phase":"3a_passada","date":"2026-04-24","dia":"Sex","mat":"EST","desc":"p. 18\u201334"},{"id":4,"phase":"3a_passada","date":"2026-04-25","dia":"S\u00e1b","mat":"EST","desc":"p. 35\u201351"},{"id":5,"phase":"3a_passada","date":"2026-04-26","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":6,"phase":"3a_passada","date":"2026-04-27","dia":"Seg","mat":"EST","desc":"p. 52\u201369"},{"id":7,"phase":"3a_passada","date":"2026-04-28","dia":"Ter","mat":"EST","desc":"p. 70\u201386 \u2713"},{"id":8,"phase":"3a_passada","date":"2026-04-29","dia":"Qua","mat":"EST","desc":"Pergunt\u00f3rio EST"},{"id":9,"phase":"3a_passada","date":"2026-04-30","dia":"Qui","mat":"GEO","desc":"p. 1\u201312"},{"id":10,"phase":"3a_passada","date":"2026-05-01","dia":"Sex","mat":"GEO","desc":"p. 13\u201324"},{"id":11,"phase":"3a_passada","date":"2026-05-02","dia":"S\u00e1b","mat":"GEO","desc":"p. 25\u201336"},{"id":12,"phase":"3a_passada","date":"2026-05-03","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":13,"phase":"3a_passada","date":"2026-05-04","dia":"Seg","mat":"GEO","desc":"p. 37\u201347 \u2713"},{"id":14,"phase":"3a_passada","date":"2026-05-05","dia":"Ter","mat":"GEO","desc":"Pergunt\u00f3rio GEO"},{"id":15,"phase":"3a_passada","date":"2026-05-06","dia":"Qua","mat":"RI","desc":"p. 1\u201317"},{"id":16,"phase":"3a_passada","date":"2026-05-07","dia":"Qui","mat":"RI","desc":"p. 18\u201334"},{"id":17,"phase":"3a_passada","date":"2026-05-08","dia":"Sex","mat":"RI","desc":"p. 35\u201350 \u2713"},{"id":18,"phase":"3a_passada","date":"2026-05-09","dia":"S\u00e1b","mat":"RI","desc":"Pergunt\u00f3rio RI"},{"id":19,"phase":"3a_passada","date":"2026-05-10","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":20,"phase":"3a_passada","date":"2026-05-11","dia":"Seg","mat":"POL","desc":"p. 1\u20139"},{"id":21,"phase":"3a_passada","date":"2026-05-12","dia":"Ter","mat":"POL","desc":"p. 10\u201318"},{"id":22,"phase":"3a_passada","date":"2026-05-13","dia":"Qua","mat":"POL","desc":"p. 19\u201328"},{"id":23,"phase":"3a_passada","date":"2026-05-14","dia":"Qui","mat":"POL","desc":"p. 29\u201337 \u2713"},{"id":24,"phase":"3a_passada","date":"2026-05-15","dia":"Sex","mat":"POL","desc":"Pergunt\u00f3rio POL"},{"id":25,"phase":"3a_passada","date":"2026-05-16","dia":"S\u00e1b","mat":"ECO","desc":"p. 1\u201312"},{"id":26,"phase":"3a_passada","date":"2026-05-17","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":27,"phase":"3a_passada","date":"2026-05-18","dia":"Seg","mat":"ECO","desc":"p. 13\u201324"},{"id":28,"phase":"3a_passada","date":"2026-05-19","dia":"Ter","mat":"ECO","desc":"p. 25\u201337"},{"id":29,"phase":"3a_passada","date":"2026-05-20","dia":"Qua","mat":"ECO","desc":"p. 38\u201349 \u2713"},{"id":30,"phase":"3a_passada","date":"2026-05-21","dia":"Qui","mat":"ECO","desc":"Pergunt\u00f3rio ECO"},{"id":31,"phase":"3a_passada","date":"2026-05-22","dia":"Sex","mat":"PPC","desc":"p. 1\u201316"},{"id":32,"phase":"3a_passada","date":"2026-05-23","dia":"S\u00e1b","mat":"PPC","desc":"p. 17\u201332"},{"id":33,"phase":"3a_passada","date":"2026-05-24","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":34,"phase":"3a_passada","date":"2026-05-25","dia":"Seg","mat":"PPC","desc":"p. 33\u201348"},{"id":35,"phase":"3a_passada","date":"2026-05-26","dia":"Ter","mat":"PPC","desc":"p. 49\u201364 \u2713"},{"id":36,"phase":"3a_passada","date":"2026-05-27","dia":"Qua","mat":"PPC","desc":"Pergunt\u00f3rio PPC"},{"id":37,"phase":"3a_passada","date":"2026-05-28","dia":"Qui","mat":"DIR","desc":"p. 1\u201323"},{"id":38,"phase":"3a_passada","date":"2026-05-29","dia":"Sex","mat":"DIR","desc":"p. 24\u201345"},{"id":39,"phase":"3a_passada","date":"2026-05-30","dia":"S\u00e1b","mat":"DIR","desc":"p. 46\u201357"},{"id":40,"phase":"3a_passada","date":"2026-05-31","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":41,"phase":"3a_passada","date":"2026-06-01","dia":"Seg","mat":"DIR","desc":"p. 58\u201368 \u2713"},{"id":42,"phase":"3a_passada","date":"2026-06-02","dia":"Ter","mat":"DIR","desc":"Pergunt\u00f3rio DIR"},{"id":43,"phase":"3a_passada","date":"2026-06-03","dia":"Qua","mat":"OPN","desc":"p. 1\u201320"},{"id":44,"phase":"3a_passada","date":"2026-06-04","dia":"Qui","mat":"OPN","desc":"p. 21\u201339"},{"id":45,"phase":"3a_passada","date":"2026-06-05","dia":"Sex","mat":"OPN","desc":"p. 40\u201359"},{"id":46,"phase":"3a_passada","date":"2026-06-06","dia":"S\u00e1b","mat":"OPN","desc":"p. 60\u201379"},{"id":47,"phase":"3a_passada","date":"2026-06-07","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":48,"phase":"3a_passada","date":"2026-06-08","dia":"Seg","mat":"OPN","desc":"p. 80\u201399"},{"id":49,"phase":"3a_passada","date":"2026-06-09","dia":"Ter","mat":"OPN","desc":"p. 100\u2013119"},{"id":50,"phase":"3a_passada","date":"2026-06-10","dia":"Qua","mat":"OPN","desc":"Pergunt\u00f3rio OPN"},{"id":51,"phase":"cinquentena","date":"2026-06-11","dia":"Qui","mat":"DIR","desc":"p. 1\u201334"},{"id":52,"phase":"cinquentena","date":"2026-06-12","dia":"Sex","mat":"DIR","desc":"p. 35\u201368 \u2713"},{"id":53,"phase":"cinquentena","date":"2026-06-13","dia":"S\u00e1b","mat":"ECO","desc":"p. 1\u201325"},{"id":54,"phase":"cinquentena","date":"2026-06-14","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":55,"phase":"cinquentena","date":"2026-06-15","dia":"Seg","mat":"ECO","desc":"p. 26\u201349 \u2713"},{"id":56,"phase":"cinquentena","date":"2026-06-16","dia":"Ter","mat":"GEO","desc":"p. 1\u201324"},{"id":57,"phase":"cinquentena","date":"2026-06-17","dia":"Qua","mat":"GEO","desc":"p. 25\u201347 \u2713"},{"id":58,"phase":"cinquentena","date":"2026-06-18","dia":"Qui","mat":"RI","desc":"p. 1\u201325"},{"id":59,"phase":"cinquentena","date":"2026-06-19","dia":"Sex","mat":"RI","desc":"p. 26\u201350 \u2713"},{"id":60,"phase":"cinquentena","date":"2026-06-20","dia":"S\u00e1b","mat":"POL","desc":"p. 1\u201318"},{"id":61,"phase":"cinquentena","date":"2026-06-21","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":62,"phase":"cinquentena","date":"2026-06-22","dia":"Seg","mat":"POL","desc":"p. 19\u201337 \u2713"},{"id":63,"phase":"cinquentena","date":"2026-06-23","dia":"Ter","mat":"HI","desc":"p. 1\u201337"},{"id":64,"phase":"cinquentena","date":"2026-06-24","dia":"Qua","mat":"HI","desc":"p. 38\u201373 \u2713"},{"id":65,"phase":"cinquentena","date":"2026-06-25","dia":"Qui","mat":"PPC","desc":"p. 1\u201332"},{"id":66,"phase":"cinquentena","date":"2026-06-26","dia":"Sex","mat":"PPC","desc":"p. 33\u201364 \u2713"},{"id":67,"phase":"cinquentena","date":"2026-06-27","dia":"S\u00e1b","mat":"EST","desc":"p. 1\u201343"},{"id":68,"phase":"cinquentena","date":"2026-06-28","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":69,"phase":"cinquentena","date":"2026-06-29","dia":"Seg","mat":"EST","desc":"p. 44\u201386 \u2713"},{"id":70,"phase":"cinquentena","date":"2026-06-30","dia":"Ter","mat":"DIR","desc":"p. 1\u201334"},{"id":71,"phase":"cinquentena","date":"2026-07-01","dia":"Qua","mat":"DIR","desc":"p. 35\u201368 \u2713"},{"id":72,"phase":"cinquentena","date":"2026-07-02","dia":"Qui","mat":"GEO","desc":"p. 1\u201324"},{"id":73,"phase":"cinquentena","date":"2026-07-03","dia":"Sex","mat":"GEO","desc":"p. 25\u201347 \u2713"},{"id":74,"phase":"cinquentena","date":"2026-07-04","dia":"S\u00e1b","mat":"ECO","desc":"p. 1\u201325"},{"id":75,"phase":"cinquentena","date":"2026-07-05","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":76,"phase":"cinquentena","date":"2026-07-06","dia":"Seg","mat":"ECO","desc":"p. 26\u201349 \u2713"},{"id":77,"phase":"cinquentena","date":"2026-07-07","dia":"Ter","mat":"RI","desc":"p. 1\u201325"},{"id":78,"phase":"cinquentena","date":"2026-07-08","dia":"Qua","mat":"RI","desc":"p. 26\u201350 \u2713"},{"id":79,"phase":"cinquentena","date":"2026-07-09","dia":"Qui","mat":"POL","desc":"p. 1\u201318"},{"id":80,"phase":"cinquentena","date":"2026-07-10","dia":"Sex","mat":"POL","desc":"p. 19\u201337 \u2713"},{"id":81,"phase":"cinquentena","date":"2026-07-11","dia":"S\u00e1b","mat":"HI","desc":"p. 1\u201337"},{"id":82,"phase":"cinquentena","date":"2026-07-12","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":83,"phase":"cinquentena","date":"2026-07-13","dia":"Seg","mat":"HI","desc":"p. 38\u201373 \u2713"},{"id":84,"phase":"cinquentena","date":"2026-07-14","dia":"Ter","mat":"PPC","desc":"p. 1\u201332"},{"id":85,"phase":"cinquentena","date":"2026-07-15","dia":"Qua","mat":"PPC","desc":"p. 33\u201364 \u2713"},{"id":86,"phase":"cinquentena","date":"2026-07-16","dia":"Qui","mat":"EST","desc":"p. 1\u201343"},{"id":87,"phase":"cinquentena","date":"2026-07-17","dia":"Sex","mat":"EST","desc":"p. 44\u201386 \u2713"},{"id":88,"phase":"cinquentena","date":"2026-07-18","dia":"S\u00e1b","mat":"OPN","desc":"p. 1\u201344"},{"id":89,"phase":"cinquentena","date":"2026-07-19","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":90,"phase":"cinquentena","date":"2026-07-20","dia":"Seg","mat":"OPN","desc":"p. 45\u201388"},{"id":91,"phase":"cinquentena","date":"2026-07-21","dia":"Ter","mat":"OPN","desc":"p. 89\u2013132"},{"id":92,"phase":"cinquentena","date":"2026-07-22","dia":"Qua","mat":"OPN","desc":"p. 133\u2013176"},{"id":93,"phase":"cinquentena","date":"2026-07-23","dia":"Qui","mat":"OPN","desc":"p. 177\u2013217 \u2713"},{"id":94,"phase":"cinquentena","date":"2026-07-24","dia":"Sex","mat":"OPN","desc":"Pergunt\u00f3rio OPN"},{"id":95,"phase":"cinquentena","date":"2026-07-25","dia":"S\u00e1b","mat":"EST","desc":"Pergunt\u00f3rio EST"},{"id":96,"phase":"cinquentena","date":"2026-07-26","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":97,"phase":"cinquentena","date":"2026-07-27","dia":"Seg","mat":"HI","desc":"Pergunt\u00f3rio HI"},{"id":98,"phase":"cinquentena","date":"2026-07-28","dia":"Ter","mat":"PPC","desc":"Pergunt\u00f3rio PPC"},{"id":99,"phase":"cinquentena","date":"2026-07-29","dia":"Qua","mat":"GEO","desc":"Pergunt\u00f3rio GEO"},{"id":100,"phase":"cinquentena","date":"2026-07-30","dia":"Qui","mat":"DIR","desc":"Pergunt\u00f3rio DIR"},{"id":101,"phase":"provas","date":"2026-07-31","dia":"Sex","mat":"OPN","desc":"\ud83c\udfaf PROVA \u2014 OPN"},{"id":102,"phase":"provas","date":"2026-07-31","dia":"Sex","mat":"EST","desc":"EST \u2014 1\u00b0T"},{"id":103,"phase":"provas","date":"2026-08-01","dia":"S\u00e1b","mat":"EST","desc":"EST \u2014 2\u00b0T"},{"id":104,"phase":"provas","date":"2026-08-02","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":105,"phase":"provas","date":"2026-08-03","dia":"Seg","mat":"EST","desc":"EST \u2014 3\u00b0T"},{"id":106,"phase":"provas","date":"2026-08-04","dia":"Ter","mat":"EST","desc":"\ud83c\udfaf PROVA \u2014 EST"},{"id":107,"phase":"provas","date":"2026-08-05","dia":"Qua","mat":"HI","desc":"HI \u2014 1\u00b0T"},{"id":108,"phase":"provas","date":"2026-08-06","dia":"Qui","mat":"HI","desc":"HI \u2014 2\u00b0T"},{"id":109,"phase":"provas","date":"2026-08-07","dia":"Sex","mat":"HI","desc":"\ud83c\udfaf PROVA \u2014 HI"},{"id":110,"phase":"provas","date":"2026-08-08","dia":"S\u00e1b","mat":"POL","desc":"POL \u2014 1\u00b0T"},{"id":111,"phase":"provas","date":"2026-08-09","dia":"Dom","mat":"ING","desc":"\u2014"},{"id":112,"phase":"provas","date":"2026-08-10","dia":"Seg","mat":"POL","desc":"POL \u2014 2\u00b0T"},{"id":113,"phase":"provas","date":"2026-08-11","dia":"Ter","mat":"POL","desc":"\ud83c\udfaf PROVA \u2014 POL"},{"id":114,"phase":"provas","date":"2026-08-12","dia":"Qua","mat":"DIR","desc":"DIR \u2014 1\u00b0T"},{"id":115,"phase":"provas","date":"2026-08-13","dia":"Qui","mat":"DIR","desc":"DIR \u2014 2\u00b0T"},{"id":116,"phase":"provas","date":"2026-08-14","dia":"Sex","mat":"DIR","desc":"\ud83c\udfaf PROVA \u2014 DIR"}];
 
-function makeDays(start, n, skipSun) {
-  const days = [];
-  let d = new Date(start + "T12:00:00");
-  while (days.length < n) {
-    if (!skipSun || d.getDay() !== 0) days.push(new Date(d));
-    d.setDate(d.getDate() + 1);
-  }
-  return days;
-}
-
-function fmtDate(d) {
-  return d.toISOString().slice(0, 10);
-}
-
-const DIAS = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
-
-// Build schedule
-const SCHEDULE = [];
-let id = 1;
-
-function add(phase, date, dia, mat, desc) {
-  SCHEDULE.push({ id: id++, phase, date, dia, mat, desc });
-}
-
-// 3ª PASSADA
-const p3 = [
-  ["2026-03-28","Sáb","PPC","p. 1–21"],
-  ["2026-03-29","Dom","PPC + ING","p. 22–43"],
-  ["2026-03-30","Seg","PPC","p. 44–64 ✓"],
-  ["2026-03-31","Ter","OPN","p. 1–27"],
-  ["2026-04-01","Qua","OPN","p. 28–54"],
-  ["2026-04-02","Qui","OPN","p. 55–81"],
-  ["2026-04-03","Sex","OPN","p. 82–108"],
-  ["2026-04-04","Sáb","OPN","p. 109–136"],
-  ["2026-04-05","Dom","ING","—"],
-  ["2026-04-06","Seg","OPN","p. 137–163"],
-  ["2026-04-07","Ter","OPN","p. 164–190"],
-  ["2026-04-08","Qua","OPN","p. 191–217 ✓"],
-  ["2026-04-10","Sex","OPN","Perguntório OPN"],
-  ["2026-04-11","Sáb","HI","p. 1–24"],
-  ["2026-04-12","Dom","ING","—"],
-  ["2026-04-13","Seg","HI","p. 25–49"],
-  ["2026-04-14","Ter","HI","p. 50–73 ✓"],
-  ["2026-04-15","Qua","HI","Perguntório HI"],
-  ["2026-04-16","Qui","EST","p. 1–22"],
-  ["2026-04-17","Sex","EST","p. 23–43"],
-  ["2026-04-18","Sáb","EST","p. 44–64"],
-  ["2026-04-19","Dom","ING","—"],
-  ["2026-04-20","Seg","EST","p. 65–86 ✓"],
-  ["2026-04-21","Ter","EST","Perguntório EST"],
-  ["2026-04-22","Qua","GEO","p. 1–24"],
-  ["2026-04-23","Qui","GEO","p. 25–47 ✓"],
-  ["2026-04-24","Sex","GEO","Perguntório GEO"],
-  ["2026-04-25","Sáb","RI","p. 1–25"],
-  ["2026-04-26","Dom","ING","—"],
-  ["2026-04-27","Seg","RI","p. 26–50 ✓"],
-  ["2026-04-28","Ter","RI","Perguntório RI"],
-  ["2026-04-29","Qua","POL","p. 1–18"],
-  ["2026-04-30","Qui","POL","p. 19–37 ✓"],
-  ["2026-05-01","Sex","POL","Perguntório POL"],
-  ["2026-05-02","Sáb","ECO","p. 1–24"],
-  ["2026-05-03","Dom","ING","—"],
-  ["2026-05-04","Seg","ECO","p. 25–49 ✓"],
-  ["2026-05-05","Ter","ECO","Perguntório ECO"],
-  ["2026-05-06","Qua","DIR","p. 1–23"],
-  ["2026-05-07","Qui","DIR","p. 24–45"],
-  ["2026-05-08","Sex","DIR","p. 46–68 ✓"],
-  ["2026-05-09","Sáb","DIR","Perguntório DIR"],
-];
-p3.forEach(([date,dia,mat,desc]) => add("3a_passada", date, dia, mat, desc));
-
-// CINQUENTENA
-const cinq = [
-  ["2026-05-11","Seg","PPC","p. 1–21"],
-  ["2026-05-12","Ter","PPC","p. 22–43"],
-  ["2026-05-13","Qua","PPC","p. 44–64 ✓"],
-  ["2026-05-14","Qui","PPC","Perguntório PPC"],
-  ["2026-05-15","Sex","OPN","p. 1–18"],
-  ["2026-05-16","Sáb","OPN","p. 19–36"],
-  ["2026-05-17","Dom","ING","—"],
-  ["2026-05-18","Seg","OPN","p. 37–54"],
-  ["2026-05-19","Ter","OPN","p. 55–72"],
-  ["2026-05-20","Qua","OPN","p. 73–90"],
-  ["2026-05-21","Qui","OPN","p. 91–108"],
-  ["2026-05-22","Sex","OPN","p. 109–127"],
-  ["2026-05-23","Sáb","OPN","p. 128–145"],
-  ["2026-05-24","Dom","ING","—"],
-  ["2026-05-25","Seg","OPN","p. 146–163"],
-  ["2026-05-26","Ter","OPN","p. 164–181"],
-  ["2026-05-27","Qua","OPN","p. 182–199"],
-  ["2026-05-28","Qui","OPN","p. 200–217 ✓"],
-  ["2026-05-29","Sex","OPN","Perguntório OPN"],
-  ["2026-05-30","Sáb","HI","p. 1–18"],
-  ["2026-05-31","Dom","ING","—"],
-  ["2026-06-01","Seg","HI","p. 19–36"],
-  ["2026-06-02","Ter","HI","p. 37–55"],
-  ["2026-06-03","Qua","HI","p. 56–73 ✓"],
-  ["2026-06-04","Qui","HI","Perguntório HI"],
-  ["2026-06-05","Sex","EST","p. 1–22"],
-  ["2026-06-06","Sáb","EST","p. 23–43"],
-  ["2026-06-07","Dom","ING","—"],
-  ["2026-06-08","Seg","EST","p. 44–64"],
-  ["2026-06-09","Ter","EST","p. 65–86 ✓"],
-  ["2026-06-10","Qua","EST","Perguntório EST"],
-  ["2026-06-11","Qui","GEO","p. 1–24"],
-  ["2026-06-12","Sex","GEO","p. 25–47 ✓"],
-  ["2026-06-13","Sáb","GEO","Perguntório GEO"],
-  ["2026-06-14","Dom","ING","—"],
-  ["2026-06-15","Seg","RI","p. 1–17"],
-  ["2026-06-16","Ter","RI","p. 18–33"],
-  ["2026-06-17","Qua","RI","p. 34–50 ✓"],
-  ["2026-06-18","Qui","RI","Perguntório RI"],
-  ["2026-06-19","Sex","POL","p. 1–18"],
-  ["2026-06-20","Sáb","POL","p. 19–37 ✓"],
-  ["2026-06-21","Dom","ING","—"],
-  ["2026-06-22","Seg","POL","Perguntório POL"],
-  ["2026-06-23","Ter","ECO","p. 1–24"],
-  ["2026-06-24","Qua","ECO","p. 25–49 ✓"],
-  ["2026-06-25","Qui","ECO","Perguntório ECO"],
-  ["2026-06-26","Sex","DIR","p. 1–23"],
-  ["2026-06-27","Sáb","DIR","p. 24–45"],
-  ["2026-06-28","Dom","ING","—"],
-  ["2026-06-29","Seg","DIR","p. 46–68 ✓"],
-  ["2026-06-30","Ter","DIR","Perguntório DIR"],
-];
-cinq.forEach(([date,dia,mat,desc]) => add("cinquentena", date, dia, mat, desc));
-
-// REVISÃO JULHO
-for (let d = 1; d <= 30; d++) {
-  const dt = new Date(2026, 6, d, 12);
-  const ds = DIAS[dt.getDay()];
-  const dateStr = `2026-07-${String(d).padStart(2,"0")}`;
-  const isDom = dt.getDay() === 0;
-  add("revisao", dateStr, ds, isDom ? "ING" : "Revisão Geral / Perguntórios", "—");
-}
-
-// PROVAS
-const provas = [
-  ["2026-07-31","Sex","OPN","🎯 PROVA — OPN"],
-  ["2026-08-01","Sáb","EST","EST — 1°T"],
-  ["2026-08-02","Dom","ING","—"],
-  ["2026-08-03","Seg","EST","EST — 2°T"],
-  ["2026-08-04","Ter","EST","🎯 PROVA — EST"],
-  ["2026-08-05","Qua","HI","HI — 1°T"],
-  ["2026-08-06","Qui","HI","HI — 2°T"],
-  ["2026-08-07","Sex","HI","🎯 PROVA — HI"],
-  ["2026-08-08","Sáb","POL","POL — 1°T"],
-  ["2026-08-09","Dom","ING","—"],
-  ["2026-08-10","Seg","POL","POL — 2°T"],
-  ["2026-08-11","Ter","POL","🎯 PROVA — POL"],
-  ["2026-08-12","Qua","DIR","DIR — 1°T"],
-  ["2026-08-13","Qui","DIR","DIR — 2°T"],
-  ["2026-08-14","Sex","DIR","🎯 PROVA — DIR"],
-];
-provas.forEach(([date,dia,mat,desc]) => add("provas", date, dia, mat, desc));
-
-// ---- STATE ----
-const STORAGE_KEY = "cemos_done_v2";
+const STORAGE_KEY = "cemos_done_v3";
 let done = {};
-try { done = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
-
+try { done = JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}"); } catch{}
 let activePhase = "3a_passada";
 
-function save() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(done)); } catch {}
+function save(){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(done));}catch{} }
+function getToday(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function getMatBase(mat){ return mat.replace("Perguntório ","").replace(" + ING","").trim(); }
+function isProva(desc){ return desc&&desc.includes("PROVA"); }
+function isPerg(desc){ return desc&&desc.startsWith("Perguntório"); }
+
+function renderHeader(){
+  const today=getToday();
+  const total=SCHEDULE.length;
+  const doneCount=Object.values(done).filter(Boolean).length;
+  const pct=Math.round((doneCount/total)*100);
+  const exam=new Date("2026-07-31T12:00:00");
+  const now=new Date(); now.setHours(12,0,0,0);
+  const daysLeft=Math.max(0,Math.ceil((exam-now)/86400000));
+  document.getElementById("days-left").textContent=daysLeft;
+  document.getElementById("total-pct").textContent=pct+"%";
+  document.getElementById("global-bar").style.width=pct+"%";
+  const todayItem=SCHEDULE.find(s=>s.date===today&&!isProva(s.desc));
+  const banner=document.getElementById("today-banner");
+  if(todayItem){
+    banner.style.display="flex";
+    document.getElementById("today-text").textContent=`${todayItem.mat} — ${todayItem.desc}`;
+    const btn=document.getElementById("today-btn");
+    btn._itemId=todayItem.id;
+    if(done[todayItem.id]){btn.textContent="✓ FEITO";btn.className="today-btn done";}
+    else{btn.textContent="MARCAR";btn.className="today-btn";}
+  } else { banner.style.display="none"; }
 }
 
-function getToday() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-}
+function toggleToday(){ const btn=document.getElementById("today-btn"); const id=btn._itemId; if(id){done[id]=!done[id];save();render();} }
+window.toggleToday=toggleToday;
 
-function getMatBase(mat) {
-  return mat.replace("Perguntório ","").replace(" + ING","").trim();
-}
-
-function isProva(desc) { return desc && desc.includes("PROVA"); }
-function isPerg(desc) { return desc && desc.startsWith("Perguntório"); }
-
-// ---- RENDER ----
-function renderHeader() {
-  const today = getToday();
-  const total = SCHEDULE.length;
-  const doneCount = Object.values(done).filter(Boolean).length;
-  const pct = Math.round((doneCount / total) * 100);
-
-  const exam = new Date("2026-07-31T12:00:00");
-  const now = new Date();
-  now.setHours(12,0,0,0);
-  const daysLeft = Math.max(0, Math.ceil((exam - now) / 86400000));
-
-  document.getElementById("days-left").textContent = daysLeft;
-  document.getElementById("total-pct").textContent = pct + "%";
-  document.getElementById("global-bar").style.width = pct + "%";
-
-  const todayItem = SCHEDULE.find(s => s.date === today);
-  const banner = document.getElementById("today-banner");
-  if (todayItem) {
-    banner.style.display = "flex";
-    document.getElementById("today-text").textContent =
-      `${todayItem.mat} — ${todayItem.desc}`;
-    const btn = document.getElementById("today-btn");
-    if (done[todayItem.id]) {
-      btn.textContent = "✓ FEITO";
-      btn.className = "today-btn done";
-    } else {
-      btn.textContent = "MARCAR";
-      btn.className = "today-btn";
-    }
-    btn._itemId = todayItem.id;
-  } else {
-    banner.style.display = "none";
-  }
-}
-
-function toggleToday() {
-  const btn = document.getElementById("today-btn");
-  const id = btn._itemId;
-  if (id) {
-    done[id] = !done[id];
-    save();
-    render();
-  }
-}
-window.toggleToday = toggleToday;
-
-function renderMatGrid() {
-  const matStats = {};
-  SCHEDULE.forEach(s => {
-    const base = getMatBase(s.mat);
-    if (!base || base === "ING" || base === "Revisão Geral / Perguntórios") return;
-    if (!matStats[base]) matStats[base] = { total: 0, done: 0 };
+function renderMatGrid(){
+  const matStats={};
+  SCHEDULE.forEach(s=>{
+    const base=getMatBase(s.mat);
+    if(!base||base==="ING") return;
+    if(!matStats[base]) matStats[base]={total:0,done:0};
     matStats[base].total++;
-    if (done[s.id]) matStats[base].done++;
+    if(done[s.id]) matStats[base].done++;
   });
-
-  const grid = document.getElementById("mat-grid");
-  grid.innerHTML = Object.entries(matStats).map(([mat, {total, done: d}]) => {
-    const p = Math.round((d / total) * 100);
-    const col = MAT_COLORS[mat] || "#888";
-    return `<div class="mat-card">
-      <div class="mat-card-top">
-        <span class="mat-name" style="color:${col}">${mat}</span>
-        <span class="mat-frac">${d}/${total}</span>
-      </div>
-      <div class="mat-bar"><div class="mat-bar-fill" style="width:${p}%;background:${col}"></div></div>
-      <div class="mat-pct">${p}%</div>
-    </div>`;
+  document.getElementById("mat-grid").innerHTML=Object.entries(matStats).map(([mat,{total,done:d}])=>{
+    const p=Math.round((d/total)*100);
+    const col=MAT_COLORS[mat]||"#888";
+    return `<div class="mat-card"><div class="mat-card-top"><span class="mat-name" style="color:${col}">${mat}</span><span class="mat-frac">${d}/${total}</span></div><div class="mat-bar"><div class="mat-bar-fill" style="width:${p}%;background:${col}"></div></div><div class="mat-pct">${p}%</div></div>`;
   }).join("");
 }
 
-function renderPhaseTabs() {
-  const tabs = document.getElementById("phase-tabs");
-  tabs.innerHTML = PHASES.map(({key, label}) => {
-    const items = SCHEDULE.filter(s => s.phase === key);
-    const d = items.filter(s => done[s.id]).length;
-    const p = items.length ? Math.round((d/items.length)*100) : 0;
-    const active = activePhase === key ? "active" : "";
-    return `<button class="phase-tab ${active}" onclick="setPhase('${key}')">${label} <span style="opacity:.7">${p}%</span></button>`;
+function renderPhaseTabs(){
+  document.getElementById("phase-tabs").innerHTML=PHASES.map(({key,label})=>{
+    const items=SCHEDULE.filter(s=>s.phase===key);
+    const d=items.filter(s=>done[s.id]).length;
+    const p=items.length?Math.round((d/items.length)*100):0;
+    return `<button class="phase-tab ${activePhase===key?"active":""}" onclick="setPhase('${key}')">${label} <span style="opacity:.7">${p}%</span></button>`;
   }).join("");
 }
 
-function setPhase(key) {
-  activePhase = key;
-  render();
-}
-window.setPhase = setPhase;
+function setPhase(key){ activePhase=key; render(); }
+window.setPhase=setPhase;
 
-function renderPhaseProgress() {
-  const items = SCHEDULE.filter(s => s.phase === activePhase);
-  const d = items.filter(s => done[s.id]).length;
-  const p = items.length ? Math.round((d/items.length)*100) : 0;
-  const label = PHASES.find(ph => ph.key === activePhase)?.label || "";
-  document.getElementById("phase-name").textContent = label;
-  document.getElementById("phase-stat").textContent = `${d}/${items.length} — ${p}%`;
-  document.getElementById("phase-bar").style.width = p + "%";
+function renderPhaseProgress(){
+  const items=SCHEDULE.filter(s=>s.phase===activePhase);
+  const d=items.filter(s=>done[s.id]).length;
+  const p=items.length?Math.round((d/items.length)*100):0;
+  const label=PHASES.find(ph=>ph.key===activePhase)?.label||"";
+  document.getElementById("phase-name").textContent=label;
+  document.getElementById("phase-stat").textContent=`${d}/${items.length} — ${p}%`;
+  document.getElementById("phase-bar").style.width=p+"%";
 }
 
-function renderList() {
-  const today = getToday();
-  const items = SCHEDULE.filter(s => s.phase === activePhase);
-  const list = document.getElementById("schedule-list");
-
-  list.innerHTML = items.map(item => {
-    const isDone = !!done[item.id];
-    const isToday = item.date === today;
-    const isExam = isProva(item.desc);
-    const isPergItem = isPerg(item.desc);
-    const matBase = getMatBase(item.mat);
-    const col = MAT_COLORS[matBase] || MAT_COLORS[item.mat] || "#888";
-
-    const dd = item.date.slice(8);
-    const mm = item.date.slice(5,7);
-
-    let cls = "schedule-item";
-    if (isToday) cls += " today";
-    else if (isDone) cls += " done-item";
-    if (isExam) cls += " prova";
-
-    const checkCls = isDone ? "checkbox checked" : "checkbox";
-
-    const dotOrEmoji = isExam
-      ? `<span style="font-size:14px">🎯</span>`
-      : `<span class="item-dot" style="background:${col}"></span>`;
-
-    const matText = isExam ? item.desc :
-      `<span class="item-mat ${isPergItem ? 'perg' : ''}">${item.mat}</span>`;
-
-    const descText = isExam ? "" : `<div class="item-desc">${item.desc}</div>`;
-
-    const badge = isPergItem && !isExam
-      ? `<span class="badge-perg">PERG</span>` : "";
-
-    const todayIndicator = isToday ? `<span class="today-dot"></span>` : "";
-
+function renderList(){
+  const today=getToday();
+  const items=SCHEDULE.filter(s=>s.phase===activePhase);
+  document.getElementById("schedule-list").innerHTML=items.map(item=>{
+    const isDone=!!done[item.id];
+    const isToday=item.date===today;
+    const isExam=isProva(item.desc);
+    const isPergItem=isPerg(item.desc);
+    const col=MAT_COLORS[getMatBase(item.mat)]||MAT_COLORS[item.mat]||"#888";
+    const dd=item.date.slice(8); const mm=item.date.slice(5,7);
+    let cls="schedule-item";
+    if(isToday) cls+=" today";
+    else if(isDone) cls+=" done-item";
+    if(isExam) cls+=" prova-item";
     return `<div class="${cls}" onclick="toggleItem(${item.id})">
-      <div class="${checkCls}">${isDone ? "✓" : ""}</div>
+      <div class="checkbox ${isDone?"checked":""}">${isDone?"✓":""}</div>
       <div class="item-dia">${item.dia}</div>
-      <div class="item-date ${isToday ? 'today-date' : ''}">${dd}/${mm}</div>
-      ${dotOrEmoji}
+      <div class="item-date ${isToday?"today-date":""}">${dd}/${mm}</div>
+      ${isExam?`<span style="font-size:14px">🎯</span>`:`<span class="item-dot" style="background:${col}"></span>`}
       <div class="item-info">
-        ${isExam
-          ? `<div class="item-mat prova-text">${item.desc}</div>`
-          : `<div class="item-mat ${isPergItem ? 'perg' : ''}">${item.mat}</div>`
-        }
-        ${descText}
+        <div class="item-mat ${isExam?"prova-text":isPergItem?"perg":""}">${isExam?item.desc:item.mat}</div>
+        ${!isExam?`<div class="item-desc">${item.desc}</div>`:""}
       </div>
-      ${badge}
-      ${todayIndicator}
+      ${isPergItem&&!isExam?`<span class="badge-perg">PERG</span>`:""}
+      ${isToday?`<span class="today-dot"></span>`:""}
     </div>`;
   }).join("");
 }
 
-function toggleItem(id) {
-  done[id] = !done[id];
-  save();
-  render();
-}
-window.toggleItem = toggleItem;
+function toggleItem(id){ done[id]=!done[id]; save(); render(); }
+window.toggleItem=toggleItem;
 
-function render() {
-  renderHeader();
-  renderMatGrid();
-  renderPhaseTabs();
-  renderPhaseProgress();
-  renderList();
-
-  // Auto-scroll to today
-  const today = getToday();
-  const items = SCHEDULE.filter(s => s.phase === activePhase);
-  const todayIdx = items.findIndex(s => s.date === today);
-  if (todayIdx >= 0) {
-    setTimeout(() => {
-      const els = document.querySelectorAll(".schedule-item");
-      if (els[todayIdx]) {
-        els[todayIdx].scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }, 100);
-  }
+function autoSelectPhase(){
+  const today=getToday();
+  const found=SCHEDULE.find(s=>s.date===today);
+  if(found) activePhase=found.phase;
 }
 
-// Auto-select phase based on today
-function autoSelectPhase() {
-  const today = getToday();
-  const found = SCHEDULE.find(s => s.date === today);
-  if (found) activePhase = found.phase;
+function render(){
+  renderHeader(); renderMatGrid(); renderPhaseTabs(); renderPhaseProgress(); renderList();
+  const today=getToday();
+  const items=SCHEDULE.filter(s=>s.phase===activePhase);
+  const idx=items.findIndex(s=>s.date===today);
+  if(idx>=0) setTimeout(()=>{ const els=document.querySelectorAll(".schedule-item"); if(els[idx]) els[idx].scrollIntoView({behavior:"smooth",block:"center"}); },100);
 }
 
-autoSelectPhase();
-render();
+autoSelectPhase(); render();
 </script>
 </body>
 </html>
